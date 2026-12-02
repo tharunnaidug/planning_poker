@@ -1,27 +1,913 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Planning Poker | Agile Estimation</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#17243c;font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:0 auto;padding:28px 18px 50px}header{display:flex;align-items:center;gap:12px;margin-bottom:28px}.logo{background:#3159c7;color:white;border-radius:12px;padding:10px 14px;font-weight:900}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-.5px}h2{font-size:20px}small,.muted{color:#52627b}section{background:white;border:1px solid #dbe2ed;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #15243c08}label{display:block;font-size:14px;font-weight:650;margin:14px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #c4cede;border-radius:9px;font:inherit}button{font:inherit;font-weight:650;border:0;border-radius:10px;background:#3159c7;color:white;padding:12px 18px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button.secondary{background:#e9eef8;color:#244080}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #92a8f5;outline-offset:2px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.cards{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin-top:18px}.card{height:100px;border:2px solid #a5b4d3;color:#244080;background:white;font-size:26px;padding:0}.card.selected{background:#3159c7;color:white;border-color:#3159c7}.players{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.player{border:1px solid #dbe2ed;background:#f8faff;border-radius:12px;text-align:center;padding:14px 6px;overflow-wrap:anywhere}.vote{width:62px;height:82px;display:grid;place-items:center;border-radius:9px;background:#e6ebf7;color:#3159c7;font-size:29px;font-weight:800;margin:10px auto}.vote.done{background:#3159c7;color:white}.vote.revealed{background:#e0f3e8;color:#196239;border:1px solid #a6d5b8}.code{font:700 22px ui-monospace,monospace;letter-spacing:3px}.error{color:#a72130;margin:10px 0;min-height:24px}.tag{font-size:12px;color:#3159c7;background:#eaf0ff;border-radius:20px;padding:5px 10px;font-weight:700}#summary{padding:12px;background:#f0f5ff;border-radius:10px;margin-top:16px}[hidden]{display:none!important}@media(max-width:520px){.cards{grid-template-columns:repeat(4,1fr)}.card{height:77px}section{padding:17px}.players{gap:6px}.player{font-size:14px}h1{font-size:22px}}
-</style></head><body><main><header><div class="logo">PP</div><div><h1>Planning Poker</h1><small>Agile team estimation · 1 host + 3 voters</small></div></header>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning Poker | Agile Estimation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f5f9;
+    color: #17243c;
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 28px 18px 50px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.logo {
+    background: #3159c7;
+    color: white;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 900;
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 25px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+small, .muted {
+    color: #52627b;
+}
+
+section {
+    background: white;
+    border: 1px solid #dbe2ed;
+    border-radius: 18px;
+    padding: 22px;
+    margin: 16px 0;
+    box-shadow: 0 5px 20px #15243c08;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    margin: 14px 0 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c4cede;
+    border-radius: 9px;
+    font: inherit;
+}
+
+button {
+    font: inherit;
+    font-weight: 650;
+    border: 0;
+    border-radius: 10px;
+    background: #3159c7;
+    color: white;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #e9eef8;
+    color: #244080;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.card {
+    height: 100px;
+    border: 2px solid #a5b4d3;
+    color: #244080;
+    background: white;
+    font-size: 26px;
+    padding: 0;
+}
+
+.card.selected {
+    background: #3159c7;
+    color: white;
+    border-color: #3159c7;
+}
+
+.players {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.player {
+    border: 1px solid #dbe2ed;
+    background: #f8faff;
+    border-radius: 12px;
+    text-align: center;
+    padding: 14px 6px;
+    overflow-wrap: anywhere;
+}
+
+.vote {
+    width: 70px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #e6ebf7;
+    color: #3159c7;
+    font-size: 29px;
+    font-weight: 800;
+    margin: 10px auto;
+}
+
+.vote.done {
+    background: #3159c7;
+    color: white;
+}
+
+.vote.revealed {
+    background: #e0f3e8;
+    color: #196239;
+    border: 1px solid #a6d5b8;
+}
+
+.code {
+    font: 700 22px monospace;
+    letter-spacing: 3px;
+}
+
+.error {
+    color: #a72130;
+    margin: 10px 0;
+    min-height: 24px;
+}
+
+.tag {
+    font-size: 12px;
+    color: #3159c7;
+    background: #eaf0ff;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-weight: 700;
+}
+
+#summary {
+    padding: 12px;
+    background: #f0f5ff;
+    border-radius: 10px;
+    margin-top: 16px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 520px) {
+    .cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+        height: 77px;
+    }
+
+    section {
+        padding: 17px;
+    }
+
+    .players {
+        gap: 6px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <div class="logo">PP</div>
+    <div>
+        <h1>Planning Poker</h1>
+        <small>Agile Team Estimation · 1 Host + 2 Voters</small>
+    </div>
+</header>
+
 <div id="error" class="error" role="alert"></div>
-<div id="lobby"><section><h2>Start a session</h2><p class="muted">Create a room as a non-voting host and invite three teammates, or join as a voter.</p><label for="name">Your name</label><input id="name" maxlength="30" placeholder="e.g. Alex" autocomplete="nickname"><label for="story">User story (for a new room)</label><select id="story" disabled></select><div class="actions"><button id="create">Create room as host</button></div></section><section><h2>Join a room</h2><label for="joinCode">Room code</label><input id="joinCode" maxlength="6" placeholder="ABC123" autocapitalize="characters"><div class="actions"><button id="join">Join as voter</button></div></section></div>
-<div id="game" hidden><section><div class="row"><div><small>ROOM CODE</small><div class="code" id="roomCode"></div></div><div class="actions" style="margin:0"><button class="secondary" id="copy">Copy invite link</button><button class="secondary" id="leave">Leave view</button></div></div></section><section><div class="row"><span class="tag" id="round"></span><small id="role"></small></div><h2 id="task" style="margin-top:10px"></h2><p id="description" style="margin:8px 0 12px"></p><div id="votingPanel"><p class="muted">Choose your estimate in story points. Your vote stays private until reveal.</p><div class="cards" id="cards"></div><p id="voteStatus" class="muted" style="margin-top:12px"></p></div><p id="hostHint" class="muted" hidden>You are facilitating this session. Only the three participants can vote.</p></section><section><div class="row"><h2>Team votes</h2><small id="progress"></small></div><div class="players" id="players"></div><div id="summary" hidden></div><div id="hostControls" hidden><div class="actions"><button id="reveal">Reveal votes</button><button class="secondary" id="reset">Revote same story</button></div><label for="nextStory">Load a predefined user story</label><select id="nextStory"></select><p class="muted" style="margin-top:6px;font-size:14px">Revote keeps the current story. Loading a different story starts round 1.</p><div class="actions"><button class="secondary" id="load">Load story</button></div><hr style="border:0;border-top:1px solid #dbe2ed;margin:22px 0"><h2>Edit story library</h2><label for="editStory">Choose story to edit</label><select id="editStory"></select><div class="actions"><button class="secondary" id="editOpen">Edit selected story</button></div><div id="editor" hidden><label for="editTitle">Story title</label><input id="editTitle" maxlength="100"><label for="editDescription">User story description</label><textarea id="editDescription" rows="4" maxlength="1200"></textarea><p class="muted" style="font-size:14px;margin-top:8px">Editing the active story starts a fresh round 1. Finish and reveal any votes first. Editing an inactive story does not interrupt voting.</p><div class="actions"><button id="editSave">Save changes</button><button class="secondary" id="editCancel">Cancel</button></div></div></div></section><section><h2>Agreed estimates</h2><p class="muted" id="estimates" style="margin-top:8px">No consensus yet.</p></section></div></main><script>
-const $=id=>document.getElementById(id);const values=[1,2,3,5,8,13,21];let session=null,current=null,busy=false,polling=false;let storyLibrary=[], generation=0, editingId=null, libraryKey="";
-try{session=JSON.parse(sessionStorage.getItem('pp-session'));}catch{}$('joinCode').value=new URLSearchParams(location.search).get('room')||'';
-function error(message=''){$('error').textContent=message;}
-async function request(action,data={},method='POST') {const url=method==='GET'?'/api/state?room='+encodeURIComponent(session.room):'/api/'+action;const r=await fetch(url,{method,headers:{'Content-Type':'application/json','Authorization':session?.token||''},...(method==='POST'?{body:JSON.stringify(data)}:{})});const result=await r.json();if(!r.ok)throw Object.assign(new Error(result.error||'Request failed'),{status:r.status});return result;}
-function el(tag,cls,text){const e=document.createElement(tag);e.className=cls||'';if(text!==undefined)e.textContent=text;return e;}
-function render(s){current=s;$('lobby').hidden=true;$('game').hidden=false;$('roomCode').textContent=s.code;$('round').textContent='ROUND '+s.round;$('role').textContent=s.isHost?'Host (non-voting)':'Participant · Host: '+s.hostName;$('votingPanel').hidden=s.isHost;$('hostHint').hidden=!s.isHost;if(s.isHost)syncLibrary(s.library);$('task').textContent=s.story.id+' · '+s.story.title;$('description').textContent=s.story.description;$('estimates').textContent=Object.entries(s.estimates).map(([id,v])=>id+' — '+v+' story points').join(' | ')||'No consensus yet.';$('voteStatus').textContent=s.revealed?'Votes are revealed.':s.ownVote===null?'Select a card to submit your vote.':'Your vote: '+s.ownVote+' · You can change it until reveal.';
-const cards=$('cards');for(const b of cards.children){const selected=Number(b.dataset.value)===s.ownVote;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));b.disabled=s.isHost||s.revealed||busy;}
-$('progress').textContent=s.players.filter(p=>p.voted).length+' / 3 voted';const players=$('players');players.replaceChildren();for(let i=0;i<3;i++){const p=s.players[i];const block=el('div','player');block.append(el('strong','',p?p.name:'Waiting…'));const show=s.revealed&&p&&p.vote!==null;block.append(el('div','vote '+(show?'revealed':p?.voted?'done':''),show?String(p.vote):p?.voted?'✓':'?'));block.append(el('small','',show?'Story points':p?.voted?'Voted':p?'Choosing':'Empty seat'));players.append(block);}
-$('hostControls').hidden=!s.isHost;$('reveal').disabled=!s.ready||s.revealed||busy;$('reset').disabled=!s.revealed||busy;$('nextStory').disabled=busy;$('editStory').disabled=busy||editingId!==null;$('editOpen').disabled=busy||editingId!==null;$('editSave').disabled=busy||(editingId===s.story.id&&!s.revealed&&s.players.some(p=>p.voted));$('load').disabled=busy||!$('nextStory').value||$('nextStory').value===s.story.id||(!s.revealed&&s.players.some(p=>p.voted));$('summary').hidden=!s.revealed;if(s.revealed){const v=s.players.map(p=>p.vote);const same=v.every(x=>x===v[0]);$('summary').textContent=same?'Consensus reached: '+v[0]+' story points.':'Estimates differ. Discuss the lowest and highest votes, then vote again.';}}
-for(const n of values){const b=el('button','card',String(n));b.dataset.value=n;b.setAttribute('aria-label',n+' story points');b.onclick=()=>act('vote',{vote:n});$('cards').append(b);}
-async function act(action,data={}){if(busy||!session)return false;busy=true;generation++;error();try{render(await request(action,{room:session.room,version:current.version,...data}));return true;}catch(e){error(e.message);return false;}finally{busy=false;if(current)render(current);}}
-async function enter(action){if(busy)return;busy=true;error();try{const out=await request(action,{name:$('name').value,storyId:$('story').value,room:$('joinCode').value});session={room:out.state.code,token:out.token};sessionStorage.setItem('pp-session',JSON.stringify(session));render(out.state);}catch(e){error(e.message);}finally{busy=false;if(current)render(current);}}
-$('create').onclick=()=>enter('create');$('join').onclick=()=>enter('join');$('reveal').onclick=()=>act('reveal');$('reset').onclick=()=>act('reset');$('load').onclick=()=>act('load',{storyId:$('nextStory').value});$('nextStory').onchange=()=>{if(current)render(current);};$('copy').onclick=async()=>{const link=location.origin+'/?room='+session.room;try{await navigator.clipboard.writeText(link);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy invite link',1500);}catch{prompt('Copy this invite link:',link);}};
-$('leave').onclick=()=>{if(!confirm('Leave this view? Your seat stays reserved until the room expires.'))return;sessionStorage.removeItem('pp-session');session=null;current=null;editingId=null;libraryKey='';$('editor').hidden=true;$('game').hidden=true;$('lobby').hidden=false;error();};
-async function poll(){if(!session||busy||polling)return;polling=true;const active=session, snapshot=generation;try{const s=await request('state',{},'GET');if(session===active&&!busy&&generation===snapshot){render(s);error();}}catch(e){if(session!==active||generation!==snapshot)return;if(e.status===403||e.status===404){sessionStorage.removeItem('pp-session');session=null;current=null;editingId=null;libraryKey='';$('editor').hidden=true;$('game').hidden=true;$('lobby').hidden=false;}error(e.message);}finally{polling=false;}}function syncLibrary(library){const key=JSON.stringify(library);if(key===libraryKey)return;libraryKey=key;storyLibrary=library;for(const id of ['nextStory','editStory']){const select=$(id), previous=select.value;select.replaceChildren();if(id==='nextStory')select.append(new Option('Choose a different story',''));for(const s of library)select.append(new Option(s.id+' · '+s.title,s.id));if([...select.options].some(o=>o.value===previous))select.value=previous;}}
-function closeEditor(){editingId=null;$('editor').hidden=true;if(current)render(current);}
-$('editOpen').onclick=()=>{const story=storyLibrary.find(s=>s.id===$('editStory').value);if(!story)return;editingId=story.id;$('editTitle').value=story.title;$('editDescription').value=story.description;$('editor').hidden=false;render(current);};
-$('editCancel').onclick=closeEditor;
-$('editSave').onclick=async()=>{if(await act('edit',{storyId:editingId,title:$('editTitle').value,description:$('editDescription').value}))closeEditor();};
-async function init(){try{const r=await fetch('/api/stories');if(!r.ok)throw new Error('Cannot load story library. Refresh to retry.');const defaults=await r.json();for(const s of defaults)$('story').append(new Option(s.id+' · '+s.title,s.id));$('story').disabled=false;}catch(e){error(e.message);}}init();setInterval(poll,900);poll();
-</script></body></html>
+
+<div id="lobby">
+
+    <section>
+        <h2>Start a Session</h2>
+
+        <p class="muted">
+            Create a room as a non-voting host
+            and invite two teammates.
+        </p>
+
+        <label>Your Name</label>
+        <input id="name" maxlength="30"
+               placeholder="Enter your name">
+
+        <label>Select User Story</label>
+        <select id="story" disabled></select>
+
+        <div class="actions">
+            <button id="create">Create Room as Host</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>Join a Room</h2>
+
+        <label>Room Code</label>
+        <input id="joinCode" maxlength="6"
+               placeholder="ABC123">
+
+        <div class="actions">
+            <button id="join">Join as Participant</button>
+        </div>
+    </section>
+
+</div>
+
+<div id="game" hidden>
+
+    <section>
+        <div class="row">
+            <div>
+                <small>ROOM CODE</small>
+                <div class="code" id="roomCode"></div>
+            </div>
+
+            <div class="actions" style="margin:0">
+                <button class="secondary" id="copy">
+                    Copy Invite Link
+                </button>
+
+                <button class="secondary" id="leave">
+                    Leave View
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="row">
+            <span class="tag" id="round"></span>
+            <small id="role"></small>
+        </div>
+
+        <h2 id="task" style="margin-top:10px"></h2>
+
+        <p id="description"
+           style="margin:8px 0 12px"></p>
+
+        <div id="votingPanel">
+
+            <p class="muted">
+                Choose your estimate.
+                Your vote remains private until reveal.
+            </p>
+
+            <div class="cards" id="cards"></div>
+
+            <p id="voteStatus" class="muted"
+               style="margin-top:12px"></p>
+
+        </div>
+
+        <p id="hostHint" class="muted" hidden>
+            You are the host.
+            Only the two participants can vote.
+        </p>
+    </section>
+
+    <section>
+
+        <div class="row">
+            <h2>Team Votes</h2>
+            <small id="progress">0 / 2 voted</small>
+        </div>
+
+        <div class="players" id="players"></div>
+
+        <div id="summary" hidden></div>
+
+        <div id="hostControls" hidden>
+
+            <div class="actions">
+                <button id="reveal">Reveal Votes</button>
+
+                <button class="secondary" id="reset">
+                    Revote Same Story
+                </button>
+            </div>
+
+            <label>Load a Predefined User Story</label>
+            <select id="nextStory"></select>
+
+            <p class="muted"
+               style="margin-top:6px;font-size:14px">
+                Revote keeps the same user story.
+                Loading another story starts Round 1.
+            </p>
+
+            <div class="actions">
+                <button class="secondary" id="load">
+                    Load Story
+                </button>
+            </div>
+
+            <hr style="border:0;border-top:1px solid #dbe2ed;margin:22px 0">
+
+            <h2>Edit Story Library</h2>
+
+            <label>Choose Story to Edit</label>
+            <select id="editStory"></select>
+
+            <div class="actions">
+                <button class="secondary" id="editOpen">
+                    Edit Selected Story
+                </button>
+            </div>
+
+            <div id="editor" hidden>
+
+                <label>Story Title</label>
+                <input id="editTitle" maxlength="100">
+
+                <label>User Story Description</label>
+                <textarea id="editDescription"
+                          rows="4" maxlength="1200"></textarea>
+
+                <p class="muted"
+                   style="font-size:14px;margin-top:8px">
+                    Editing the active story starts a fresh
+                    Round 1. Reveal existing votes first.
+                </p>
+
+                <div class="actions">
+
+                    <button id="editSave">
+                        Save Changes
+                    </button>
+
+                    <button class="secondary" id="editCancel">
+                        Cancel
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>Agreed Estimates</h2>
+        <p class="muted" id="estimates"
+           style="margin-top:8px">
+            No consensus yet.
+        </p>
+    </section>
+
+</div>
+
+</main>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const values = [1, 2, 3, 5, 8, 13, 21];
+
+let session = null;
+let current = null;
+let busy = false;
+let polling = false;
+let storyLibrary = [];
+let generation = 0;
+let editingId = null;
+let libraryKey = '';
+
+try {
+    session = JSON.parse(
+        sessionStorage.getItem('pp-session')
+    );
+} catch {}
+
+$('joinCode').value =
+    new URLSearchParams(location.search).get('room') || '';
+
+function error(message = '') {
+    $('error').textContent = message;
+}
+
+async function request(action, data = {}, method = 'POST') {
+
+    const url = method === 'GET'
+        ? '/api/state?room=' + encodeURIComponent(session.room)
+        : '/api/' + action;
+
+    const r = await fetch(url, {
+        method,
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': session?.token || ''
+        },
+        ...(method === 'POST'
+            ? { body: JSON.stringify(data) }
+            : {})
+    });
+
+    const result = await r.json();
+
+    if (!r.ok)
+        throw Object.assign(
+            new Error(result.error || 'Request failed'),
+            { status: r.status }
+        );
+
+    return result;
+}
+
+function el(tag, cls, text) {
+
+    const e = document.createElement(tag);
+
+    e.className = cls || '';
+
+    if (text !== undefined)
+        e.textContent = text;
+
+    return e;
+}
+
+function render(s) {
+
+    current = s;
+
+    $('lobby').hidden = true;
+    $('game').hidden = false;
+
+    $('roomCode').textContent = s.code;
+    $('round').textContent = 'ROUND ' + s.round;
+
+    $('role').textContent = s.isHost
+        ? 'Host (Non-voting)'
+        : 'Participant · Host: ' + s.hostName;
+
+    $('votingPanel').hidden = s.isHost;
+    $('hostHint').hidden = !s.isHost;
+
+    if (s.isHost)
+        syncLibrary(s.library);
+
+    $('task').textContent =
+        s.story.id + ' · ' + s.story.title;
+
+    $('description').textContent = s.story.description;
+
+    $('estimates').textContent =
+        Object.entries(s.estimates)
+            .map(([id, v]) => id + ' — ' + v + ' story points')
+            .join(' | ') || 'No consensus yet.';
+
+    $('voteStatus').textContent = s.revealed
+        ? 'Votes are revealed.'
+        : s.ownVote === null
+            ? 'Select a card to submit your vote.'
+            : 'Your vote: ' + s.ownVote +
+              ' · You can change it until reveal.';
+
+    for (const b of $('cards').children) {
+
+        const selected =
+            Number(b.dataset.value) === s.ownVote;
+
+        b.classList.toggle('selected', selected);
+
+        b.setAttribute('aria-pressed', String(selected));
+
+        b.disabled = s.isHost || s.revealed || busy;
+    }
+
+    $('progress').textContent =
+        s.players.filter(p => p.voted).length + ' / 2 voted';
+
+    const players = $('players');
+
+    players.replaceChildren();
+
+    for (let i = 0; i < 2; i++) {
+
+        const p = s.players[i];
+
+        const block = el('div', 'player');
+
+        block.append(
+            el('strong', '', p ? p.name : 'Waiting...')
+        );
+
+        const show = s.revealed && p && p.vote !== null;
+
+        block.append(
+            el(
+                'div',
+                'vote ' + (
+                    show ? 'revealed' : p?.voted ? 'done' : ''
+                ),
+                show ? String(p.vote) : p?.voted ? '✓' : '?'
+            )
+        );
+
+        block.append(
+            el(
+                'small',
+                '',
+                show ? 'Story Points'
+                    : p?.voted ? 'Voted'
+                    : p ? 'Choosing'
+                    : 'Empty Seat'
+            )
+        );
+
+        players.append(block);
+    }
+
+    $('hostControls').hidden = !s.isHost;
+
+    $('reveal').disabled =
+        !s.ready || s.revealed || busy;
+
+    $('reset').disabled =
+        !s.revealed || busy;
+
+    $('nextStory').disabled = busy;
+
+    $('editStory').disabled =
+        busy || editingId !== null;
+
+    $('editOpen').disabled =
+        busy || editingId !== null;
+
+    $('editSave').disabled =
+        busy || (
+            editingId === s.story.id &&
+            !s.revealed &&
+            s.players.some(p => p.voted)
+        );
+
+    $('load').disabled =
+        busy ||
+        !$('nextStory').value ||
+        $('nextStory').value === s.story.id ||
+        (!s.revealed && s.players.some(p => p.voted));
+
+    $('summary').hidden = !s.revealed;
+
+    if (s.revealed) {
+
+        const v = s.players.map(p => p.vote);
+
+        const same = v.every(x => x === v[0]);
+
+        $('summary').textContent = same
+            ? 'Consensus reached: ' + v[0] + ' story points.'
+            : 'Estimates differ. Discuss and revote.';
+    }
+}
+
+for (const n of values) {
+
+    const b = el('button', 'card', String(n));
+
+    b.dataset.value = n;
+
+    b.setAttribute('aria-label', n + ' story points');
+
+    b.onclick = () => act('vote', { vote: n });
+
+    $('cards').append(b);
+}
+
+async function act(action, data = {}) {
+
+    if (busy || !session) return false;
+
+    busy = true;
+    generation++;
+    error();
+
+    try {
+
+        render(await request(action, {
+            room: session.room,
+            version: current.version,
+            ...data
+        }));
+
+        return true;
+
+    } catch (e) {
+
+        error(e.message);
+        return false;
+
+    } finally {
+
+        busy = false;
+
+        if (current) render(current);
+    }
+}
+
+async function enter(action) {
+
+    if (busy) return;
+
+    busy = true;
+    error();
+
+    try {
+
+        const out = await request(action, {
+            name: $('name').value,
+            storyId: $('story').value,
+            room: $('joinCode').value
+        });
+
+        session = {
+            room: out.state.code,
+            token: out.token
+        };
+
+        sessionStorage.setItem(
+            'pp-session',
+            JSON.stringify(session)
+        );
+
+        render(out.state);
+
+    } catch (e) {
+
+        error(e.message);
+
+    } finally {
+
+        busy = false;
+
+        if (current) render(current);
+    }
+}
+
+$('create').onclick = () => enter('create');
+
+$('join').onclick = () => enter('join');
+
+$('reveal').onclick = () => act('reveal');
+
+$('reset').onclick = () => act('reset');
+
+$('load').onclick = () => act('load', {
+    storyId: $('nextStory').value
+});
+
+$('nextStory').onchange = () => {
+    if (current) render(current);
+};
+
+$('copy').onclick = async () => {
+
+    const link = location.origin + '/?room=' + session.room;
+
+    try {
+
+        await navigator.clipboard.writeText(link);
+
+        $('copy').textContent = 'Copied!';
+
+        setTimeout(() => {
+            $('copy').textContent = 'Copy Invite Link';
+        }, 1500);
+
+    } catch {
+
+        prompt('Copy this invite link:', link);
+    }
+};
+
+function leaveView() {
+
+    sessionStorage.removeItem('pp-session');
+
+    session = null;
+    current = null;
+    editingId = null;
+    libraryKey = '';
+
+    $('editor').hidden = true;
+    $('game').hidden = true;
+    $('lobby').hidden = false;
+}
+
+$('leave').onclick = () => {
+
+    if (!confirm(
+        'Leave this view? Your seat remains reserved until the room expires.'
+    )) return;
+
+    leaveView();
+    error();
+};
+
+async function poll() {
+
+    if (!session || busy || polling) return;
+
+    polling = true;
+
+    const active = session;
+    const snapshot = generation;
+
+    try {
+
+        const s = await request('state', {}, 'GET');
+
+        if (session === active &&
+            !busy &&
+            generation === snapshot) {
+
+            render(s);
+            error();
+        }
+
+    } catch (e) {
+
+        if (session !== active ||
+            generation !== snapshot) return;
+
+        if (e.status === 403 || e.status === 404)
+            leaveView();
+
+        error(e.message);
+
+    } finally {
+
+        polling = false;
+    }
+}
+
+function syncLibrary(library) {
+
+    const key = JSON.stringify(library);
+
+    if (key === libraryKey) return;
+
+    libraryKey = key;
+    storyLibrary = library;
+
+    for (const id of ['nextStory', 'editStory']) {
+
+        const select = $(id);
+        const previous = select.value;
+
+        select.replaceChildren();
+
+        if (id === 'nextStory')
+            select.append(
+                new Option('Choose a different story', '')
+            );
+
+        for (const s of library)
+            select.append(
+                new Option(s.id + ' · ' + s.title, s.id)
+            );
+
+        if ([...select.options].some(
+            o => o.value === previous
+        ))
+            select.value = previous;
+    }
+}
+
+function closeEditor() {
+
+    editingId = null;
+    $('editor').hidden = true;
+
+    if (current) render(current);
+}
+
+$('editOpen').onclick = () => {
+
+    const story = storyLibrary.find(
+        s => s.id === $('editStory').value
+    );
+
+    if (!story) return;
+
+    editingId = story.id;
+
+    $('editTitle').value = story.title;
+    $('editDescription').value = story.description;
+
+    $('editor').hidden = false;
+
+    render(current);
+};
+
+$('editCancel').onclick = closeEditor;
+
+$('editSave').onclick = async () => {
+
+    if (await act('edit', {
+        storyId: editingId,
+        title: $('editTitle').value,
+        description: $('editDescription').value
+    }))
+        closeEditor();
+};
+
+async function init() {
+
+    try {
+
+        const r = await fetch('/api/stories');
+
+        if (!r.ok)
+            throw new Error('Cannot load user stories.');
+
+        const defaults = await r.json();
+
+        for (const s of defaults)
+            $('story').append(
+                new Option(s.id + ' · ' + s.title, s.id)
+            );
+
+        $('story').disabled = false;
+
+    } catch (e) {
+
+        error(e.message);
+    }
+}
+
+init();
+setInterval(poll, 900);
+poll();
+
+</script>
+
+</body>
+</html>
